@@ -64,6 +64,15 @@ def main():
                 print("Game over!")
                 sys.exit()
 
+        #Checks if any shots hit an asteroid
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    #removes both the shot and splits the asteroid from all groups when hit
+                    asteroid.split()
+                    shot.kill()
+
         # draws the player
         for obj in drawable:
             obj.draw(screen)
